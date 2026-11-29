@@ -159,16 +159,21 @@ MyDrive/
     - select upload to colab from menu
     - open `./model/fine-tuning/train.ipynb`
     - click run all
-    - 
+    - To use the new model in the app: place the `fine_tuned/` folder in `models/` for local use, and upload its `config.json`, `model.safetensors`, `tokenizer.json`, and `tokenizer_config.json` to [chenjjj232/review-sentiment-bert](https://huggingface.co/chenjjj232/review-sentiment-bert) on Hugging Face to update the deployed app.
+
 ## Run the Streamlit app
+**Live app:** https://ai-powered-text-intelligence-platform-fcsicu6isbhjraj6hnmfuf.streamlit.app/ 
+
+### Run it locally
 1. Install dependencies:
 ```
 pip install -r requirements.txt
 ```
-2. Download the Naive Bayes and Logistic Regression model files (see "Use Classic ML models" above)
-3. Start the app:
+2. Model files:
+   - The classic models and the custom transformer are already included in `models/`, so no download is needed.
+   - The fine-tuned BERT model is too large for GitHub, so it is hosted on Hugging Face at [chenjjj232/review-sentiment-bert](https://huggingface.co/chenjjj232/review-sentiment-bert).
+3. Activate your environment, then start the app:
 ```
 streamlit run app.py
 ```
-4. Open http://localhost:8501, paste a review, and click **Predict** to see both models' predictions side by side.
-Live app: not deployed yet.
+4. Open http://localhost:8501
