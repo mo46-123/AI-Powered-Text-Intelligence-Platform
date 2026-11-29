@@ -36,10 +36,12 @@ def load_custom_transformer():
     model.eval()
     return ("transformer", model, None)
 
+BERT_HUB_NAME = "chenjjj232/review-sentiment-bert"
 def load_bert():
-    folder = models_dir / "fine_tuned"
-    tokenizer = AutoTokenizer.from_pretrained(folder)
-    model = AutoModelForSequenceClassification.from_pretrained(folder)
+    local = models_dir / "fine_tuned"
+    source = local if local.exists() else BERT_HUB_NAME
+    tokenizer = AutoTokenizer.from_pretrained(source)
+    model = AutoModelForSequenceClassification.from_pretrained(source)
     model.eval()
     return ("bert", model, tokenizer)
 
@@ -50,8 +52,10 @@ def load_models():
     models["Logistic Regression"] = load_classic("logistic_regression")
     if (models_dir / "transformer.pth").exists():
         models["Custom Transformer"] = load_custom_transformer()
-    if (models_dir / "fine_tuned").exists():
+    try:
         models["Fine-tuned BERT"] = load_bert()
+    except Exception as error:
+        app.warning(f"Fine-tuned BERT could not be loaded ({error})")
     return models
 
 models = load_models()
