@@ -12,8 +12,8 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 root = Path(__file__).parent
 models_dir = root / "models"
-sys.path.append(str(root / "model" / "modern" / "custom-transformer"))
-from transformer import TransformerCls 
+sys.path.append(str(root / "scripts" / "modern" / "custom-transformer"))
+from transformer import TransformerCls
 
 label_names = {0: "poor", 1: "good", 2: "excellent"}
 label_order = ["poor", "good", "excellent"]
@@ -22,21 +22,28 @@ app.set_page_config(page_title="Review Sentiment", layout="wide")
 app.title("AI-Powered Text Intelligence Platform")
 app.write("Sentiment analysis of Amazon food reviews.")
 
+
 def load_classic(file):
     model = joblib.load(models_dir / f"{file}.joblib")
     vectorizer = joblib.load(models_dir / f"{file}_vectorizer.joblib")
     return ("classic", model, vectorizer)
 
+
 def load_custom_transformer():
     config = json.loads((models_dir / "transformer_config.json").read_text())
     tokenizer = Tokenizer.from_file(str(models_dir / "custom_tokenizer.json"))
     model = TransformerCls(tokenizer, **config)
-    weights = torch.load(models_dir / "transformer.pth", map_location="cpu", weights_only=True)
+    weights = torch.load(
+        models_dir / "transformer.pth", map_location="cpu", weights_only=True
+    )
     model.load_state_dict(weights)
     model.eval()
     return ("transformer", model, None)
 
+
 BERT_HUB_NAME = "chenjjj232/review-sentiment-bert"
+
+
 def load_bert():
     local = models_dir / "fine_tuned"
     source = local if local.exists() else BERT_HUB_NAME
@@ -44,6 +51,7 @@ def load_bert():
     model = AutoModelForSequenceClassification.from_pretrained(source)
     model.eval()
     return ("bert", model, tokenizer)
+
 
 @app.cache_resource
 def load_models():
@@ -58,7 +66,9 @@ def load_models():
         app.warning(f"Fine-tuned BERT could not be loaded ({error})")
     return models
 
+
 models = load_models()
+
 
 def predict(kind, model, helper, text):
     if kind == "classic":
@@ -73,16 +83,24 @@ def predict(kind, model, helper, text):
             scores = model(**tokens).logits
     return scores.softmax(dim=-1)[0].tolist()
 
+
 def probability_chart(chances):
-    data = pd.DataFrame({
-        "label": label_order,
-        "probability": [chances[l] for l in label_order],
-    })
-    return alt.Chart(data).mark_bar().encode(
-        x=alt.X("label", sort=label_order, title=None, axis=alt.Axis(labelAngle=0)),
-        y=alt.Y("probability", scale=alt.Scale(domain=[0, 1]), title="Probability"),
-        tooltip=["label", alt.Tooltip("probability", format=".0%")],
+    data = pd.DataFrame(
+        {
+            "label": label_order,
+            "probability": [chances[l] for l in label_order],
+        }
     )
+    return (
+        alt.Chart(data)
+        .mark_bar()
+        .encode(
+            x=alt.X("label", sort=label_order, title=None, axis=alt.Axis(labelAngle=0)),
+            y=alt.Y("probability", scale=alt.Scale(domain=[0, 1]), title="Probability"),
+            tooltip=["label", alt.Tooltip("probability", format=".0%")],
+        )
+    )
+
 
 with app.form("review_form"):
     review = app.text_area("Paste a food review", height=150)
@@ -109,3 +127,4 @@ if submitted:
                     app.metric("Prediction", label_names[label])
                     chances = {label_names[i]: p for i, p in enumerate(probs)}
                     app.altair_chart(probability_chart(chances))
+
