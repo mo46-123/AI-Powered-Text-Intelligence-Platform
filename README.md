@@ -32,7 +32,7 @@ pip install -r requirements.txt
 This repo currently support 2 classic baseline models, naive_bayes, and logistic regression 
 
 ### Download pre-trained classifier
-1. download `naive_bayes_vectorizer.joblib` and `naive_bayes.joblib`, or `logistic_regression_vectorizer.joblib` and `logistic_regressions.joblib` from: https://drive.google.com/drive/folders/1360TgaawgRQdyROQfkwo9Z-N39VzVEpX?usp=sharing
+1. download `naive_bayes_vectorizer.joblib` and `naive_bayes.joblib`, or `logistic_regression_vectorizer.joblib` and `logistic_regression.joblib` from: https://drive.google.com/drive/folders/1360TgaawgRQdyROQfkwo9Z-N39VzVEpX?usp=sharing
 2. create and place them under:
 
 ```text
@@ -45,9 +45,10 @@ AI-Powered-Text-Intelligence-Platform/
 ```
 
 ### Demo 
+Run from the repository root so the relative `data/` paths resolve.
 ```
-python model/classic/demo.py -m naive-bayes -c "Love the Pill Pockets. We have three dogs. Two of them will let us put the pill in their throat ..." # use naive bayes classifier 
-python model/classic/demo.py -m logistic regression -cf data/clean_reviews.csv # use logistic regression classifier 
+python scripts/classic/demo.py -m naive_bayes -c "Love the Pill Pockets. We have three dogs. Two of them will let us put the pill in their throat ..." # use naive bayes classifier 
+python scripts/classic/demo.py -m logistic_regression -cf data/clean_reviews.csv # use logistic regression classifier 
 ```
 
 ## Use modern models 
@@ -67,9 +68,10 @@ AI-Powered-Text-Intelligence-Platform/
         |-transformer_config.json
 ```
 #### Demo 
+Run from the repository root so the relative `data/` paths resolve.
 ```
-python model/modern/custom-transformer/demo.py -c "Love the Pill Pockets. We have three dogs. Two of them will let us put the pill in their throat ..." 
-python model/modern/custom-transformer/demo.py -m logistic regression -cf data/clean_reviews.csv # use logistic regression classifier 
+python scripts/modern/custom-transformer/demo.py -c "Love the Pill Pockets. We have three dogs. Two of them will let us put the pill in their throat ..." 
+python scripts/modern/custom-transformer/demo.py -cf data/clean_reviews.csv # score a file of reviews
 ```
 ### Use fine tuned BERT
 #### Download tuned model
@@ -81,9 +83,10 @@ AI-Powered-Text-Intelligence-Platform/
         |-fine_tuned/
 ```
 #### Demo
+Run from the repository root so the relative `data/` paths resolve.
 ```
-python model/modern/fine-tuning/demo.py -c "Love the Pill Pockets. We have three dogs. Two of them will let us put the pill in their throat ..." 
-python model/modern/fine-tuning/demo.py -m logistic regression -cf data/clean_reviews.csv # use logistic regression classifier 
+python scripts/modern/fine-tuning/demo.py -c "Love the Pill Pockets. We have three dogs. Two of them will let us put the pill in their throat ..." 
+python scripts/modern/fine-tuning/demo.py -cf data/clean_reviews.csv # score a file of reviews
 ```
 
 ## Train your own model 
@@ -129,8 +132,8 @@ MyDrive/
 
 ### Training Classic ML models 
 ```
-python model/classic/naive-bayes/train.py # train naive bayes classifier
-python model/classic/logistic-regression/train.py # train logistic regression classifier 
+python scripts/classic/naive-bayes/train.py # train naive bayes classifier
+python scripts/classic/logistic-regression/train.py # train logistic regression classifier 
 ```
 ### Training model models 
 Make sure you have folder `MyDrive/CSE 3521/modern/` on you google drive
@@ -143,21 +146,21 @@ MyDrive/
 1. Make sure you have the colab plugin on your vscode install
 2. train tokenizer 
     - create a folder called `CSE 3521/modern/` under `MyDrive`
-    - open `./model/custom-transformer/tokenizer.ipynb`
+    - open `./notebooks/tokenizer.ipynb`
     - click run all
     - create colab GPU server when prompted   
 2. train model  
-    - right click on `./model/custom-transformer/custom_dataset.py`, `./model/custom-transformer/transformer.py`, and `./model/utils.py`
+    - right click on `./scripts/modern/custom-transformer/custom_dataset.py`, `./scripts/modern/custom-transformer/transformer.py`, and `./scripts/utils.py`
     - select upload to colab from menu
-    - open `./model/custom-transformer/train.ipynb` 
+    - open `./notebooks/custom_transformer_training.ipynb` 
     - click run all
 
 ### Training fine tuned BERT
 1. Make sure you have the colab plugin on your vscode install
 2. fine tune model  
-    - right click on `./model/fine-tuning/fine_tune_dataset.py`, and `./model/utils.py`
+    - right click on `./scripts/modern/fine-tuning/fine_tune_dataset.py`, and `./scripts/utils.py`
     - select upload to colab from menu
-    - open `./model/fine-tuning/train.ipynb`
+    - open `./notebooks/fine_tuned_bert_training.ipynb`
     - click run all
     - To use the new model in the app: place the `fine_tuned/` folder in `models/` for local use, and upload its `config.json`, `model.safetensors`, `tokenizer.json`, and `tokenizer_config.json` to [chenjjj232/review-sentiment-bert](https://huggingface.co/chenjjj232/review-sentiment-bert) on Hugging Face to update the deployed app.
 

@@ -34,9 +34,9 @@ def resolve_device(name):
 def load_model(checkpoint=CHECKPOINT_FILE, config_file=CONFIG_FILE,
                tokenizer_file=TOKENIZER_FILE, device=None):
     for path, hint in (
-        (tokenizer_file, "build it with tokenizer.ipynb"),
+        (tokenizer_file, "build it with notebooks/tokenizer.ipynb"),
         (config_file, "copy it from the training notebook"),
-        (checkpoint, "train it with train.ipynb, or pass --checkpoint"),
+        (checkpoint, "train it with notebooks/custom_transformer_training.ipynb, or pass --checkpoint"),
     ):
         if not path.exists():
             raise SystemExit(f"missing {path}\n  -> {hint}")

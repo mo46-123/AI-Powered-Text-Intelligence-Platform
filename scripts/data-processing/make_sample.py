@@ -2,7 +2,7 @@ from pathlib import Path
 import pandas as pd
 import kagglehub
 
-repo_root = Path(__file__).resolve().parents[1]
+repo_root = Path(__file__).resolve().parents[2]
 
 # Download raw dataset
 path = kagglehub.dataset_download("snap/amazon-fine-food-reviews", output_dir=str(repo_root / 'data'))
