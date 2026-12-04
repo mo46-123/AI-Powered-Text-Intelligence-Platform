@@ -8,8 +8,8 @@ from sklearn.naive_bayes import GaussianNB
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.append(str(REPO_ROOT))
 
-from model.classic.shared import evaluate, to_dense, save_cls, get_vocab, test
-from model.utils import report_metrices, load_data
+from scripts.classic.shared import evaluate, to_dense, save_cls, get_vocab, test
+from scripts.utils import report_metrices, load_data
 
 def train_cls(x, y):
     cls = GaussianNB()

@@ -7,7 +7,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.append(str(REPO_ROOT))
 
-from model.utils import load_data, report_metrices
+from scripts.utils import load_data, report_metrices
 
 # evaulation methods
 def to_dense(x):

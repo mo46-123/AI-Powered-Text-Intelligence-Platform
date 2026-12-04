@@ -7,8 +7,8 @@ from sklearn.linear_model import LogisticRegression
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.append(str(REPO_ROOT))
 
-from model.classic.shared import evaluate, save_cls, test
-from model.utils import report_metrices, load_data
+from scripts.classic.shared import evaluate, save_cls, test
+from scripts.utils import report_metrices, load_data
 
 def train_cls(x, y, C):
     cls = LogisticRegression(
