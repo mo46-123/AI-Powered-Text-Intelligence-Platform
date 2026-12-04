@@ -82,7 +82,7 @@ threadpoolctl==3.8.0
 tokenizers==0.23.3
 torch==2.15.0
 tqdm==4.70.1
-transformers==5.24.0
+transformers==5.24.1
 triton==3.9.0
 truststore==0.10.5
 typer==0.29.2
@@ -90,7 +90,6 @@ typing-inspection==0.4.5
 typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.0
-torch==2.15.0
-transformers==5.24.1
-tokenizers==0.23.3
-streamlit==1.67.0
+uvicorn==0.55.0
+watchdog==7.1.1
+websockets==17.4

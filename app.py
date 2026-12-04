@@ -12,7 +12,7 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 root = Path(__file__).parent
 models_dir = root / "models"
-sys.path.append(str(root / "model" / "modern" / "custom-transformer"))
+sys.path.append(str(root / "scripts" / "modern" / "custom-transformer"))
 from transformer import TransformerCls 
 
 label_names = {0: "poor", 1: "good", 2: "excellent"}
